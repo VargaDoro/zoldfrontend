@@ -1,25 +1,47 @@
-import logo from './logo.svg';
 import './App.css';
 
-function App() {
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
+      {
+        index: true, 
+        element: <Navigate to="/kezdolap" replace />,
+      },
+      {
+        path: "kezdolap",
+        element: <PublicPage />,
+      },
+      {
+        path: "ujingatlan",
+        children: [
+          {
+            index: true,
+            element: <AdminPage />,
+          },
+        ],
+      },
+    ],
+  },
+
+  // 404 - Not Found
+  {
+    path: "*",
+    element: (
+      <div style={{ padding: "2rem", textAlign: "center" }}>
+        <h1>404 - Az oldal nem található</h1>
+        <a href="/login">Vissza a főoldalra</a>
+      </div>
+    ),
+  },
+]);
+
+ export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <IngatlanokProvider>
+      <RouterProvider router={router} />
+    </IngatlanokProvider>
   );
 }
-
-export default App;
